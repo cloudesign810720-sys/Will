@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人天賦潛能與職涯藍圖 | 天生的改善型創造者</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#0a0d14',
+                            card: '#111625',
+                            border: '#1e293b',
+                            accent: '#00f0ff',
+                            neon: '#7000ff',
+                            green: '#00ff87',
+                            amber: '#ffb703',
+                            text: '#e2e8f0'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom Cyberpunk & Automation Grid Styles -->
+    <style>
+        body {
+            background-color: #060913;
+            color: #e2e8f0;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(112, 0, 255, 0.15) 0%, transparent 70%),
+                radial-gradient(circle at 0% 100%, rgba(0, 240, 255, 0.1) 0%, transparent 50%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+        }
+
+        .glow-cyan {
+            box-shadow: 0 0 25px -5px rgba(0, 240, 255, 0.3);
+        }
+        .glow-purple {
+            box-shadow: 0 0 25px -5px rgba(112, 0, 255, 0.3);
+        }
+        .text-glow-cyan {
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
+        }
+        .text-glow-purple {
+            text-shadow: 0 0 10px rgba(112, 0, 255, 0.6);
+        }
+        
+        /* Scanline effect */
+        .scanline {
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0, 0, 0, 0.3) 50%,
+                rgba(0, 0, 0, 0.3)
+            );
+            background-size: 100% 4px;
+        }
+
+        /* Glassmorphism */
+        .glass-panel {
+            background: rgba(17, 22, 37, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 240, 255, 0.15);
+        }
+        .glass-panel:hover {
+            border-color: rgba(0, 240, 255, 0.4);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0d14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f0ff;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen font-sans selection:bg-cyan-500 selection:text-black">
+
+    <!-- Factory Cyber HUD Header Nav -->
+    <header class="sticky top-0 z-50 glass-panel border-b border-cyan-500/20 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="relative flex items-center justify-center w-10 h-10 rounded-lg bg-cyan-950 border border-cyan-500/50 text-cyan-400">
+                    <i data-lucide="cpu" class="w-6 h-6 animate-pulse"></i>
+                    <span class="absolute -top-1 -right-1 flex h-3 w-3">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-3 w-3 bg-cyan-500"></span>
+                    </span>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-wider text-white flex items-center gap-2">
+                        TALENT MODEL <span class="text-xs px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">v2.5 ACTIVE</span>
+                    </h1>
+                    <p class="text-xs text-slate-400 font-mono">AUTOMATED FACTORY MATRIX // SYSTEM ARCHITECT PROFILE</p>
+                </div>
+            </div>
+
+            <nav class="hidden md:flex items-center space-x-6 text-sm font-medium font-mono text-slate-300">
+                <a href="#core-archetype" class="hover:text-cyan-400 transition-colors flex items-center gap-1"><i data-lucide="zap" class="w-4 h-4"></i> 核心模型</a>
+                <a href="#ikigai" class="hover:text-cyan-400 transition-colors flex items-center gap-1"><i data-lucide="compass" class="w-4 h-4"></i> Ikigai</a>
+                <a href="#career-paths" class="hover:text-cyan-400 transition-colors flex items-center gap-1"><i data-lucide="git-merge" class="w-4 h-4"></i> 職涯地圖</a>
+                <a href="#roadmap" class="hover:text-cyan-400 transition-colors flex items-center gap-1"><i data-lucide="list-checks" class="w-4 h-4"></i> 升級藍圖</a>
+            </nav>
+
+            <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-white">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
+
+        <!-- Hero / Top Banner Section -->
+        <section class="relative rounded-2xl glass-panel p-8 md:p-12 overflow-hidden border border-cyan-500/30 glow-cyan">
+            <!-- Background Decorative Grid Lines -->
+            <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#00f0ff_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none"></div>
+            
+            <div class="relative z-10 max-w-4xl space-y-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-900/50 border border-purple-500/40 text-purple-300 text-xs font-mono">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-purple-400"></i> 天賦模型定位已確認：改善型創造者 (Improvement Creator)
+                </div>
+
+                <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">
+                    你不是維修者，更像是<br>
+                    <span class="bg-gradient-to-r from-cyan-400 via-teal-300 to-purple-400 bg-clip-text text-transparent text-glow-cyan">
+                        未來工廠的「改善型解題者」
+                    </span>
+                </h1>
+
+                <p class="text-slate-300 text-base md:text-lg leading-relaxed">
+                    大腦的核心運作模式：<span class="text-cyan-300 font-semibold">發現問題 → 分析根本原因 → 動手驗證 → 改善方案 → 看見產線與大家受益</span>。
+                    你的快樂來源不是「恢復原狀」，而是讓整個系統比原本運作得更聰明、更有效率、更輕鬆。
+                </p>
+
+                <!-- Core Motto Quote Box -->
+                <div class="p-4 rounded-xl bg-slate-900/80 border-l-4 border-cyan-400 text-slate-200 font-mono text-sm shadow-inner flex items-start gap-3">
+                    <i data-lucide="quote" class="w-6 h-6 text-cyan-400 shrink-0 mt-1"></i>
+                    <div>
+                        <p class="italic text-cyan-100">「把複雜的系統看懂，把不合理的地方改善，最後讓更多人的工作變得更輕鬆。」</p>
+                        <span class="text-xs text-slate-400 block mt-1">— 你的核心天賦刺蝟原則 (Hedghog Principle 1.0)</span>
+                    </div>
+                </div>
+
+                <!-- Stats / Attribute Cards -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-4">
+                    <div class="p-3 rounded-lg bg-cyan-950/40 border border-cyan-800/50">
+                        <div class="text-xs text-slate-400 font-mono">核心動機</div>
+                        <div class="text-sm font-bold text-cyan-300 mt-1 flex items-center gap-1">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-cyan-400"></i> 大家工作變輕鬆
+                        </div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-purple-950/40 border border-purple-800/50">
+                        <div class="text-xs text-slate-400 font-mono">問題模式</div>
+                        <div class="text-sm font-bold text-purple-300 mt-1 flex items-center gap-1">
+                            <i data-lucide="help-circle" class="w-4 h-4 text-purple-400"></i> 未知與複雜挑戰
+                        </div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-emerald-950/40 border border-emerald-800/50">
+                        <div class="text-xs text-slate-400 font-mono">成就感來源</div>
+                        <div class="text-sm font-bold text-emerald-300 mt-1 flex items-center gap-1">
+                            <i data-lucide="trending-up" class="w-4 h-4 text-emerald-400"></i> 產線實質改善
+                        </div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-amber-950/40 border border-amber-800/50">
+                        <div class="text-xs text-slate-400 font-mono">探索實驗</div>
+                        <div class="text-sm font-bold text-amber-300 mt-1 flex items-center gap-1">
+                            <i data-lucide="hammer" class="w-4 h-4 text-amber-400"></i> 生活工具改造
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Archetype & Evidence Matrix -->
+        <section id="core-archetype" class="space-y-8">
+            <div class="flex items-center space-x-3">
+                <div class="p-2 rounded bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">
+                    <i data-lucide="cpu" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-white tracking-wide">天賦模型與四大證明軌跡</h2>
+                    <p class="text-xs text-slate-400 font-mono">EVIDENCE & TRAITS ANALYSIS</p>
+                </div>
+            </div>
+
+            <!-- Comparison Table: Traditional vs Improvement Creator -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Traditional Repairer -->
+                <div class="glass-panel p-6 rounded-xl border-slate-700/50 opacity-75 hover:opacity-100 transition-opacity">
+                    <div class="flex items-center justify-between pb-3 border-b border-slate-700/50 mb-4">
+                        <span class="text-sm font-bold font-mono text-slate-400">TRADITIONAL REPAIRER</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-xs">傳統維修者</span>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex items-center gap-2"><i data-lucide="x-circle" class="w-4 h-4 text-rose-500 shrink-0"></i> 專注於「壞了 → 修好 → 結束」</li>
+                        <li class="flex items-center gap-2"><i data-lucide="x-circle" class="w-4 h-4 text-rose-500 shrink-0"></i> 追求尋找標準答案與熟練度</li>
+                        <li class="flex items-center gap-2"><i data-lucide="x-circle" class="w-4 h-4 text-rose-500 shrink-0"></i> 滿意於設備「恢復原狀」</li>
+                        <li class="flex items-center gap-2"><i data-lucide="x-circle" class="w-4 h-4 text-rose-500 shrink-0"></i> 重複性標準化輸出</li>
+                    </ul>
+                </div>
+
+                <!-- Your Model: Improvement Creator -->
+                <div class="glass-panel p-6 rounded-xl border-cyan-500/50 bg-gradient-to-br from-cyan-950/30 to-purple-950/20 glow-cyan">
+                    <div class="flex items-center justify-between pb-3 border-b border-cyan-500/30 mb-4">
+                        <span class="text-sm font-bold font-mono text-cyan-400">YOUR TALENT MODEL</span>
+                        <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-xs border border-cyan-500/30">改善型創造者</span>
+                    </div>
+                    <ul class="space-y-3 text-sm text-white">
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 shrink-0"></i> 壞了 → 找根本原因 → 改善 → 避免再發生</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 shrink-0"></i> 好奇心 × 技術手感 × 系統思考 × 改善慾</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 shrink-0"></i> 核心樂趣來自讓系統「比原本更好」</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 shrink-0"></i> 最終在意「大家工作是否更輕鬆」 (以人為本)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Evidence Matrix Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <!-- Childhood -->
+                <div class="glass-panel p-5 rounded-xl border-slate-800 hover:border-cyan-500/40 transition-all">
+                    <div class="w-8 h-8 rounded bg-cyan-950 flex items-center justify-center text-cyan-400 mb-3 border border-cyan-800">
+                        <i data-lucide="box" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="text-sm font-bold text-white mb-1">1. 童年軌跡</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        收集有趣物品 → 想知原理 → 拆解 → 組裝 → 改成更好的方式。展現對未知系統的熱情與改良基因。
+                    </p>
+                </div>
+
+                <!-- Workplace -->
+                <div class="glass-panel p-5 rounded-xl border-slate-800 hover:border-cyan-500/40 transition-all">
+                    <div class="w-8 h-8 rounded bg-purple-950 flex items-center justify-center text-purple-400 mb-3 border border-purple-800">
+                        <i data-lucide="wrench" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="text-sm font-bold text-white mb-1">2. 工作實操</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        從 WiFi、伺服器到咖啡機、影印機全包。不怕陌生問題，具備跨領域的硬體與系統故障排除能力。
+                    </p>
+                </div>
+
+                <!-- Choice Focus -->
+                <div class="glass-panel p-5 rounded-xl border-slate-800 hover:border-cyan-500/40 transition-all">
+                    <div class="w-8 h-8 rounded bg-emerald-950 flex items-center justify-center text-emerald-400 mb-3 border border-emerald-800">
+                        <i data-lucide="lightbulb" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="text-sm font-bold text-white mb-1">3. 題型偏好</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        選擇「新問題/改善/成長」而非重複穩定輸出。需要持續學習與挑戰，不適合高度機械式工作。
+                    </p>
+                </div>
+
+                <!-- Lab Preference -->
+                <div class="glass-panel p-5 rounded-xl border-slate-800 hover:border-cyan-500/40 transition-all">
+                    <div class="w-8 h-8 rounded bg-amber-950 flex items-center justify-center text-amber-400 mb-3 border border-amber-800">
+                        <i data-lucide="flask-conical" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="text-sm font-bold text-white mb-1">4. 自由實驗室</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        三個月自由時間選擇改善「生活用品或便利工具」。表示興趣已從修理故障提升至創造良好體驗。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 5 Capability Levels Framework -->
+            <div class="glass-panel p-6 rounded-xl border-cyan-500/20">
+                <h3 class="text-base font-bold text-white mb-4 flex items-center gap-2">
+                    <i data-lucide="layers" class="w-5 h-5 text-cyan-400"></i>
+                    你的能力五層架構剖析 (5-Layer Competency Framework)
+                </h3>
+                <div class="space-y-3">
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between p-3 rounded-lg bg-slate-900/60 border border-slate-800 gap-2">
+                        <div class="flex items-center gap-3">
+                            <span class="text-xs font-mono font-bold px-2 py-1 rounded bg-cyan-950 text-cyan-400 border border-cyan-800">L1</span>
+                            <span class="text-sm font-medium text-white">技術理解</span>
+                        </div>
+                        <span class="text-xs text-slate-400">電腦、網路、伺服器、多元硬體設備基礎知識</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between p-3 rounded-lg bg-slate-900/60 border border-slate-800 gap-2">
+                        <div class="flex items-center gap-3">
+                            <span class="text-xs font-mono font-bold px-2 py-1 rounded bg-cyan-950 text-cyan-400 border border-cyan-800">L2</span>
+                            <span class="text-sm font-medium text-white">故障診斷</span>
+                        </div>
+                        <span class="text-xs text-slate-400">不靠亂猜，具備嚴密的邏輯與一層一層排查驗證能力</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between p-3 rounded-lg bg-slate-900/60 border border-slate-800 gap-2">
+                        <div class="flex items-center gap-3">
+                            <span class="text-xs font-mono font-bold px-2 py-1 rounded bg-cyan-950 text-cyan-400 border border-cyan-800">L3</span>
+                            <span class="text-sm font-medium text-white">系統思考</span>
+                        </div>
+                        <span class="text-xs text-slate-400">看的不是單一設備，而是整條產線、整個網路脈絡</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between p-3 rounded-lg bg-purple-950/50 border border-purple-800/50 gap-2">
+                        <div class="flex items-center gap-3">
+                            <span class="text-xs font-mono font-bold px-2 py-1 rounded bg-purple-900 text-purple-300 border border-purple-700">L4</span>
+                            <span class="text-sm font-bold text-purple-300">改善能力 (核心強項)</span>
+                        </div>
+                        <span class="text-xs text-purple-200">不滿足於修回原樣，思考如何優化流程、不再重複損壞</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between p-3 rounded-lg bg-emerald-950/50 border border-emerald-800/50 gap-2">
+                        <div class="flex items-center gap-3">
+                            <span class="text-xs font-mono font-bold px-2 py-1 rounded bg-emerald-900 text-emerald-300 border border-emerald-700">L5</span>
+                            <span class="text-sm font-bold text-emerald-300">以人為中心 (稀有特質)</span>
+                        </div>
+                        <span class="text-xs text-emerald-200">重視夥伴真實感受，以「大家工作更輕鬆」為最高成就基準</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ikigai Interactive Dashboard -->
+        <section id="ikigai" class="space-y-8">
+            <div class="flex items-center space-x-3">
+                <div class="p-2 rounded bg-purple-500/20 text-purple-400 border border-purple-500/30">
+                    <i data-lucide="compass" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-white tracking-wide">個人 Ikigai 生存意義矩陣</h2>
+                    <p class="text-xs text-slate-400 font-mono">FOUR PILLARS OF TALENT HARMONY</p>
+                </div>
+            </div>
+
+            <!-- 4 Grid Ikigai Layout -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- What you LOVE -->
+                <div class="glass-panel p-6 rounded-xl border-rose-500/30 hover:border-rose-500/60 transition-all">
+                    <div class="flex items-center gap-2 mb-4 text-rose-400">
+                        <i data-lucide="heart" class="w-5 h-5"></i>
+                        <h3 class="font-bold text-white">1. 你熱愛的 (Love)</h3>
+                    </div>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> 研究與拆解未知的新問題</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> 動手改造並優化既有系統</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> 學習最新的軟硬體技術與 AI 工具</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> 發明讓人生活與工作更方便的工具</li>
+                    </ul>
+                </div>
+
+                <!-- What you are GOOD AT -->
+                <div class="glass-panel p-6 rounded-xl border-cyan-500/30 hover:border-cyan-500/60 transition-all">
+                    <div class="flex items-center gap-2 mb-4 text-cyan-400">
+                        <i data-lucide="award" class="w-5 h-5"></i>
+                        <h3 class="font-bold text-white">2. 你擅長的 (Good At)</h3>
+                    </div>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> 多層次系統分析與邏輯推演</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> 跨領域故障排除與問題精準定位</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> 軟硬體技術整合與流程化改善</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> 簡化複雜繁瑣的手動操作</li>
+                    </ul>
+                </div>
+
+                <!-- What the WORLD NEEDS -->
+                <div class="glass-panel p-6 rounded-xl border-emerald-500/30 hover:border-emerald-500/60 transition-all">
+                    <div class="flex items-center gap-2 mb-4 text-emerald-400">
+                        <i data-lucide="globe" class="w-5 h-5"></i>
+                        <h3 class="font-bold text-white">3. 世界需要的 (Needs)</h3>
+                    </div>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> 工廠自動化與智慧製造升級</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> AI 工具落地與工作流程優化</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> 企業數位轉型與瓶頸掃除</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> 人性化、高效率的智慧設備設計</li>
+                    </ul>
+                </div>
+
+                <!-- What you can get PAID FOR -->
+                <div class="glass-panel p-6 rounded-xl border-amber-500/30 hover:border-amber-500/60 transition-all">
+                    <div class="flex items-center gap-2 mb-4 text-amber-400">
+                        <i data-lucide="coins" class="w-5 h-5"></i>
+                        <h3 class="font-bold text-white">4. 可以變現的 (Paid For)</h3>
+                    </div>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> 智慧製造與 OT/IoT 自動化整合工程</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> 企業 AI 與 RPA 流程改善顧問</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> 工廠及機構實體改善專案開發</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> 創新智慧產品/工具研發與技術創業</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Position Target Badge -->
+            <div class="p-6 rounded-xl bg-gradient-to-r from-cyan-900/40 via-purple-900/40 to-slate-900 border border-cyan-500/30 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-mono text-cyan-400 uppercase tracking-widest">POSITIONING TITLE</span>
+                    <h3 class="text-xl font-bold text-white mt-1">「生活與工作系統改善工程師」</h3>
+                    <p class="text-xs text-slate-300 mt-1">發現人們使用上的痛點，結合技術與設計，打造更方便、更有效率的智慧解決方案。</p>
+                </div>
+                <div class="flex gap-2">
+                    <span class="px-3 py-1.5 rounded-lg bg-cyan-950 border border-cyan-500/40 text-cyan-300 text-xs font-mono">#智慧製造</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-purple-950 border border-purple-500/40 text-purple-300 text-xs font-mono">#AI自動化</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-emerald-950 border border-emerald-500/40 text-emerald-300 text-xs font-mono">#流程顧問</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ranked Career Recommendation Paths -->
+        <section id="career-paths" class="space-y-8">
+            <div class="flex items-center space-x-3">
+                <div class="p-2 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                    <i data-lucide="git-merge" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-white tracking-wide">推薦職涯發展路線評估</h2>
+                    <p class="text-xs text-slate-400 font-mono">RECOMMENDED CAREER PATHWAYS</p>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Path 1: Top Match -->
+                <div class="glass-panel p-6 rounded-xl border-cyan-500/50 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 bg-gradient-to-l from-cyan-500 to-transparent h-1 w-full"></div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="flex items-center justify-center w-8 h-8 rounded-full bg-cyan-500 text-black font-extrabold text-sm">1</span>
+                            <div>
+                                <h3 class="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors">
+                                    智慧製造 / 工廠改善 / 自動化整合
+                                </h3>
+                                <span class="text-xs text-cyan-400 font-mono">契合度：★★★★★ (最高首選)</span>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 rounded bg-cyan-950 text-cyan-300 border border-cyan-700/50 text-xs self-start md:self-auto">最佳戰場</span>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                        與你描述的「看到產線真正改善、大家工作更輕鬆」幾乎 100% 契合。直接接觸實體設備與產線痛點，打造自動化與感知系統。
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-400">
+                        <span class="px-2 py-1 bg-slate-900 rounded border border-slate-800">產線改善</span>
+                        <span class="px-2 py-1 bg-slate-900 rounded border border-slate-800">治具設計</span>
+                        <span class="px-2 py-1 bg-slate-900 rounded border border-slate-800">AI 視覺檢測</span>
+                        <span class="px-2 py-1 bg-slate-900 rounded border border-slate-800">MES/SCADA/PLC</span>
+                        <span class="px-2 py-1 bg-slate-900 rounded border border-slate-800">機器人應用</span>
+                    </div>
+                </div>
+
+                <!-- Path 2: AI & Process Consultant -->
+                <div class="glass-panel p-6 rounded-xl border-purple-500/40 relative overflow-hidden group">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="flex items-center justify-center w-8 h-8 rounded-full bg-purple-600 text-white font-extrabold text-sm">2</span>
+                            <div>
+                                <h3 class="text-lg font-bold text-white group-hover:text-purple-300 transition-colors">
+                                    AI × 企業流程改善顧問
+                                </h3>
+                                <span class="text-xs text-purple-400 font-mono">契合度：★★★★★</span>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 rounded bg-purple-950 text-purple-300 border border-purple-700/50 text-xs self-start md:self-auto">高槓桿發展</span>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                        發揮你「看到重複、不合理的事情就想改善」的顧問思維。找出企業作業瓶頸，串接 AI 與自動化流程，幫企業省下巨大時間成本。
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-400">
+                        <span class="px-2 py-1 bg-slate-900 rounded border border-slate-800">瓶頸排查</span>
+                        <span class="px-2 py-1 bg-slate-900 rounded border border-slate-800">AI / RPA 串接</span>
+                        <span class="px-2 py-1 bg-slate-900 rounded border border-slate-800">數位轉型顧問</span>
+                        <span class="px-2 py-1 bg-slate-900 rounded border border-slate-800">自動化工作流</span>
+                    </div>
+                </div>
+
+                <!-- Path 3 & 4 Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Path 3 -->
+                    <div class="glass-panel p-6 rounded-xl border-slate-700/60 hover:border-emerald-500/40 transition-all">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="flex items-center justify-center w-7 h-7 rounded-full bg-slate-800 text-slate-300 font-bold text-xs">3</span>
+                            <h3 class="font-bold text-white text-base">產品研發 / R&D 工程師</h3>
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed mb-3">
+                            契合度 ★★★★☆。專注於工具設計、智慧家居、工業設備與硬體UX整合，滿足你改善生活用品的創造慾。
+                        </p>
+                    </div>
+
+                    <!-- Path 4 -->
+                    <div class="glass-panel p-6 rounded-xl border-slate-700/60 hover:border-amber-500/40 transition-all">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="flex items-center justify-center w-7 h-7 rounded-full bg-slate-800 text-slate-300 font-bold text-xs">4</span>
+                            <h3 class="font-bold text-white text-base">技術型創業 / 工廠改善顧問</h3>
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed mb-3">
+                            契合度 ★★★★☆。積累現場實戰後，將對現場痛點的理解化為產品或服務，開發工廠改善工具或智慧設備。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3-5 Year Roadmap & Critical Skill Supplements -->
+        <section id="roadmap" class="space-y-8">
+            <div class="flex items-center space-x-3">
+                <div class="p-2 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">
+                    <i data-lucide="list-checks" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-white tracking-wide">3～5 年學習與職涯階段藍圖</h2>
+                    <p class="text-xs text-slate-400 font-mono">ACTIONABLE ROADMAP & KEY COMPETENCIES</p>
+                </div>
+            </div>
+
+            <!-- Timeline Blocks -->
+            <div class="relative border-l-2 border-slate-800 ml-4 pl-6 space-y-8">
+                <!-- Phase 1 -->
+                <div class="relative">
+                    <span class="absolute -left-[31px] top-1 flex h-4 w-4 items-center justify-center rounded-full bg-cyan-500 ring-4 ring-slate-900"></span>
+                    <div class="glass-panel p-6 rounded-xl border-cyan-500/30">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-mono text-cyan-400 font-bold">PHASE 1 // 現在 ～ 2 年</span>
+                            <span class="text-xs px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800">累積廣度</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white mb-2">成為「什麼問題都敢碰」的人</h3>
+                        <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside">
+                            <li>深化網路、Server、Windows/Linux 基礎系統架構。</li>
+                            <li>學習 PLC、工業通訊協定 (Modbus/OPC UA)、IoT 與 Python 連結軟硬體。</li>
+                            <li>建立個人專案庫：詳細記錄每次改善的前因、做法與具體成果。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="relative">
+                    <span class="absolute -left-[31px] top-1 flex h-4 w-4 items-center justify-center rounded-full bg-purple-500 ring-4 ring-slate-900"></span>
+                    <div class="glass-panel p-6 rounded-xl border-purple-500/30">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-mono text-purple-400 font-bold">PHASE 2 // 2 ～ 5 年</span>
+                            <span class="text-xs px-2 py-0.5 rounded bg-purple-950 text-purple-300 border border-purple-800">建立專長</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white mb-2">從「會修」提升到「會設計改善方案」</h3>
+                        <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside">
+                            <li>主導完整產線改善專案或智慧化升級。</li>
+                            <li>導入 AI 視覺、自動化控制或內部工具開發。</li>
+                            <li>建立標準 SOP 與知識庫，讓其他人也能從改善中受益。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="relative">
+                    <span class="absolute -left-[31px] top-1 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500 ring-4 ring-slate-900"></span>
+                    <div class="glass-panel p-6 rounded-xl border-emerald-500/30">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-mono text-emerald-400 font-bold">PHASE 3 // 5 ～ 10 年</span>
+                            <span class="text-xs px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">放大影響力</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white mb-2">從改善一台設備，變成改善整家公司</h3>
+                        <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside">
+                            <li>擔任技術顧問、改善經理或自動化架構師。</li>
+                            <li>將現場痛點轉化為高價值解決方案，進行技術創業或帶領領先團隊。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two Key Supplements Highlight Box -->
+            <div class="p-6 rounded-xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-slate-900 border border-amber-500/40 space-y-4">
+                <div class="flex items-center gap-2 text-amber-400">
+                    <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                    <h3 class="font-bold text-white text-base">關鍵補強建議 (放大天賦價值的兩大支柱)</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                    <div class="p-4 rounded-lg bg-slate-900/80 border border-slate-800">
+                        <h4 class="font-bold text-amber-300 mb-1 flex items-center gap-1">
+                            <i data-lucide="calculator" class="w-4 h-4"></i> 1. 商業思維 (Business Mindset)
+                        </h4>
+                        <p class="text-slate-300 leading-relaxed">
+                            學會衡量改善帶來的量化價值。例如：節省多少工時、降低多少成本、減少多少故障率。用數據讓你的改善方案更容易被決策者看見與採納。
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-lg bg-slate-900/80 border border-slate-800">
+                        <h4 class="font-bold text-amber-300 mb-1 flex items-center gap-1">
+                            <i data-lucide="message-square" class="w-4 h-4"></i> 2. 影響力與溝通 (Communication)
+                        </h4>
+                        <p class="text-slate-300 leading-relaxed">
+                            把改善過程整理成案例報告或視覺故事，讓別人理解你為什麼這樣做、成果是什麼。這會讓你從「很會解決問題的人」，躍升為「能帶領團隊改善的領袖」。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 py-8 px-6 text-center text-xs text-slate-500 font-mono">
+        <p>SYSTEM MATRIX // PERSONAL TALENT & ARCHETYPE DASHBOARD</p>
+        <p class="mt-1">Designed for Automated Factory & Future Technology Vision</p>
+    </footer>
+
+    <!-- Initialize Lucide Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
